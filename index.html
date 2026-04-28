@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LinkHub - Kumpulan Link Website</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <h1>LinkHub</h1>
+        <p>
+          Kelola dan temukan berbagai website favorit Anda dalam satu tempat
+        </p>
+        <button id="darkModeToggle" class="toggle-btn">
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <!-- Form untuk menambah website -->
+        <section class="add-section">
+          <h2>Tambah Website Baru</h2>
+          <form id="addForm" class="add-form">
+            <div class="form-group">
+              <input
+                type="text"
+                id="siteName"
+                placeholder="Nama Website"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <input
+                type="url"
+                id="siteUrl"
+                placeholder="URL Website (https://...)"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <textarea
+                id="siteDescription"
+                placeholder="Deskripsi Website"
+                rows="3"
+                required
+              ></textarea>
+            </div>
+            <div class="form-group">
+              <select id="siteCategory">
+                <option value="general">Umum</option>
+                <option value="search">Pencarian</option>
+                <option value="social">Sosial Media</option>
+                <option value="education">Edukasi</option>
+                <option value="entertainment">Hiburan</option>
+                <option value="shopping">Belanja</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-primary">
+              <i class="fas fa-plus"></i> Tambah Website
+            </button>
+          </form>
+        </section>
+
+        <!-- Search dan Filter -->
+        <section class="search-section">
+          <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Cari website..." />
+            <i class="fas fa-search search-icon"></i>
+          </div>
+          <div class="filter-container">
+            <select id="categoryFilter">
+              <option value="all">Semua Kategori</option>
+              <option value="general">Umum</option>
+              <option value="search">Pencarian</option>
+              <option value="social">Sosial Media</option>
+              <option value="education">Edukasi</option>
+              <option value="entertainment">Hiburan</option>
+              <option value="shopping">Belanja</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- List website -->
+        <section class="links-section" id="linksContainer">
+          <!-- Cards akan di-generate oleh JavaScript -->
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>
+          &copy; 2024 LinkHub. Dibuat dengan ❤️ menggunakan HTML, CSS, dan
+          JavaScript murni.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Modal untuk edit -->
+    <div id="editModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Edit Website</h2>
+        <form id="editForm" class="edit-form">
+          <input type="hidden" id="editId" />
+          <div class="form-group">
+            <input
+              type="text"
+              id="editName"
+              placeholder="Nama Website"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <input type="url" id="editUrl" placeholder="URL Website" required />
+          </div>
+          <div class="form-group">
+            <textarea
+              id="editDescription"
+              placeholder="Deskripsi Website"
+              rows="3"
+              required
+            ></textarea>
+          </div>
+          <div class="form-group">
+            <select id="editCategory">
+              <option value="general">Umum</option>
+              <option value="search">Pencarian</option>
+              <option value="social">Sosial Media</option>
+              <option value="education">Edukasi</option>
+              <option value="entertainment">Hiburan</option>
+              <option value="shopping">Belanja</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-primary">Simpan Perubahan</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
